@@ -1,0 +1,269 @@
+[
+    {
+        "kode": "I01",
+        "type": "intermediate",
+        "conditions": {
+            "avg_balance": {
+                "$lt": 1000000
+            }
+        },
+        "conclusion": {
+            "balance_category": "LOW"
+        },
+        "reason": "Saldo rata-rata di bawah 1 juta."
+    },
+    {
+        "kode": "I02",
+        "type": "intermediate",
+        "conditions": {
+            "avg_balance": {
+                "$gte": 1000000
+            },
+            "avg_balance": {
+                "$lt": 10000000
+            }
+        },
+        "conclusion": {
+            "balance_category": "MEDIUM"
+        },
+        "reason": "Saldo rata-rata antara 1-10 juta."
+    },
+    {
+        "kode": "I03",
+        "type": "intermediate",
+        "conditions": {
+            "avg_balance": {
+                "$gte": 10000000
+            }
+        },
+        "conclusion": {
+            "balance_category": "HIGH"
+        },
+        "reason": "Saldo rata-rata di atas 10 juta."
+    },
+    {
+        "kode": "I04",
+        "type": "intermediate",
+        "conditions": {
+            "active_months": {
+                "$lt": 6
+            }
+        },
+        "conclusion": {
+            "account_maturity": "YOUNG"
+        },
+        "reason": "Rekening berusia kurang dari 6 bulan."
+    },
+    {
+        "kode": "I05",
+        "type": "intermediate",
+        "conditions": {
+            "active_months": {
+                "$gte": 6
+            }
+        },
+        "conclusion": {
+            "account_maturity": "MATURE"
+        },
+        "reason": "Rekening berusia lebih dari 6 bulan."
+    },
+    {
+        "kode": "I06",
+        "type": "intermediate",
+        "conditions": {
+            "negative_balance_count": {
+                "$gt": 0
+            }
+        },
+        "conclusion": {
+            "risk_factor": "HIGH"
+        },
+        "reason": "Pernah mengalami saldo negatif (overdraft)."
+    },
+    {
+        "kode": "I07",
+        "type": "intermediate",
+        "conditions": {
+            "negative_balance_count": {
+                "$eq": 0
+            }
+        },
+        "conclusion": {
+            "risk_factor": "LOW"
+        },
+        "reason": "Tidak ada riwayat saldo negatif."
+    },
+    {
+        "kode": "I08",
+        "type": "intermediate",
+        "conditions": {
+            "debit_credit_ratio": {
+                "$gt": 0.9
+            }
+        },
+        "conclusion": {
+            "spending_habit": "WASTEFUL"
+        },
+        "reason": "Pengeluaran (Debit) hampir menyamai atau melebihi Pemasukan."
+    },
+    {
+        "kode": "I09",
+        "type": "intermediate",
+        "conditions": {
+            "debit_credit_ratio": {
+                "$lte": 0.9
+            }
+        },
+        "conclusion": {
+            "spending_habit": "CONTROLLED"
+        },
+        "reason": "Pengeluaran terkendali di bawah 90% pemasukan."
+    },
+    {
+        "kode": "I10",
+        "type": "intermediate",
+        "conditions": {
+            "total_debit": {
+                "$gt": 5000000
+            },
+            "spending_habit": "WASTEFUL"
+        },
+        "conclusion": {
+            "financial_stress": "HIGH"
+        },
+        "reason": "Nominal debit besar dengan rasio pengeluaran tinggi."
+    },
+    {
+        "kode": "I11",
+        "type": "intermediate",
+        "conditions": {
+            "transaction_count": {
+                "$lt": 5
+            }
+        },
+        "conclusion": {
+            "activity_level": "PASSIVE"
+        },
+        "reason": "Jarang ada transaksi."
+    },
+    {
+        "kode": "I12",
+        "type": "intermediate",
+        "conditions": {
+            "transaction_count": {
+                "$gte": 5
+            }
+        },
+        "conclusion": {
+            "activity_level": "ACTIVE"
+        },
+        "reason": "Transaksi aktif."
+    },
+    {
+        "kode": "F01",
+        "type": "final",
+        "conditions": {
+            "risk_factor": "HIGH"
+        },
+        "conclusion": {
+            "kelayakan": "TIDAK_LAYAK"
+        },
+        "cf": 0.9,
+        "reason": [
+            "Risiko tinggi karena adanya riwayat saldo negatif."
+        ]
+    },
+    {
+        "kode": "F02",
+        "type": "final",
+        "conditions": {
+            "account_maturity": "YOUNG",
+            "balance_category": "LOW"
+        },
+        "conclusion": {
+            "kelayakan": "TIDAK_LAYAK"
+        },
+        "cf": 0.8,
+        "reason": [
+            "Rekening baru dengan saldo minim, data belum cukup untuk rekomendasi positif."
+        ]
+    },
+    {
+        "kode": "F03",
+        "type": "final",
+        "conditions": {
+            "financial_stress": "HIGH"
+        },
+        "conclusion": {
+            "kelayakan": "TIDAK_LAYAK"
+        },
+        "cf": 0.85,
+        "reason": [
+            "Indikasi tekanan finansial (Overspending dengan nominal besar)."
+        ]
+    },
+    {
+        "kode": "F04",
+        "type": "final",
+        "conditions": {
+            "balance_category": "HIGH",
+            "risk_factor": "LOW",
+            "spending_habit": "CONTROLLED"
+        },
+        "conclusion": {
+            "kelayakan": "LAYAK"
+        },
+        "cf": 0.95,
+        "reason": [
+            "Kondisi ideal: Saldo besar, risiko rendah, dan pengeluaran terkontrol."
+        ]
+    },
+    {
+        "kode": "F05",
+        "type": "final",
+        "conditions": {
+            "balance_category": "MEDIUM",
+            "risk_factor": "LOW",
+            "activity_level": "ACTIVE"
+        },
+        "conclusion": {
+            "kelayakan": "PERTIMBANGAN"
+        },
+        "cf": 0.70,
+        "reason": [
+            "Saldo menengah (1-10 Juta), perlu pertimbangan lebih lanjut meskipun risiko rendah."
+        ]
+    },
+    {
+        "kode": "F06",
+        "type": "final",
+        "conditions": {
+            "balance_category": "HIGH",
+            "spending_habit": "WASTEFUL"
+        },
+        "conclusion": {
+            "kelayakan": "PERTIMBANGAN"
+        },
+        "cf": 0.65,
+        "reason": [
+            "Saldo besar namun gaya pengeluaran boros, perlu analisis manual."
+        ]
+    },
+    {
+        "kode": "F07",
+        "type": "final",
+        "conditions": {
+            "balance_category": "LOW",
+            "risk_factor": "LOW",
+            "activity_level": "ACTIVE",
+            "spending_habit": "CONTROLLED"
+        },
+        "conclusion": {
+            "kelayakan": "TIDAK_LAYAK"
+        },
+        "cf": 0.80,
+        "reason": [
+            "Saldo rata-rata rendah (< 1 Juta), tidak memenuhi standar kelayakan minimum."
+        ]
+    }
+]
